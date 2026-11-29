@@ -1,0 +1,4 @@
+interface:
+  display_name: "Meetup Video"
+  short_description: "Turn meetup footage and slides into a YouTube-ready edit"
+  default_prompt: "Use $meetup-video to edit a meetup from its OCGroups event URL and local media folder."

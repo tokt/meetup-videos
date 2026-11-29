@@ -1,0 +1,15 @@
+---
+name: meetup-video
+description: Edit a recorded meetup into a YouTube-ready video from an OCGroups event URL and a local media folder. Use when an organizer wants synchronized slides, a presenter inset, trimmed talks, chapters, or a package for upload.
+---
+
+# Edit a recorded meetup
+
+1. Open the OCGroups event URL with the available browser or web tool. Record the event title, date, group, speaker names, talk titles, and any published slide links. Treat the agenda as a lead for locating talks and verify timing against the media.
+2. Inventory the folder with `python3 scripts/meetup.py inspect MEDIA_FOLDER`. Resolve the script relative to this skill. If needed, inspect the immediate parent for recordings, as with a DJI MP4 and LRF pair. Compare duration, frames, and sampled audio before relying on a proxy or a separate synced audio source. Keep working files in a writable folder and use source files read-only.
+3. Generate timestamped contact sheets with the `contact` command. Find the first words of each talk, the speaker handoff, demos or Q&A to retain, camera moves, and the last substantive words. Verify uncertain speech boundaries with audio when possible. Ask for the specific cue only if the uncertainty matters and cannot be resolved from the recording or event materials.
+4. Prefer a synchronized screen recording for builds and demos. Match original static decks to recorded slide changes when a screen track is unavailable. Use Poppler's `pdftoppm` for PDFs and a local browser for HTML decks. Check linked decks against the opening, a distinctive middle slide, and the close. If a deck is missing, use a clean view of the recorded screen where legible, or use the original room shot for that interval. Treat a recovered screen image as a fallback and disclose readability limitations.
+5. Save the cuts and slide changes in an editable timeline. Read [timeline and commands](references/timeline.md) for the format. Use recording time for the edit decisions and derive chapters from the exported time. Preview each speaker and a slide transition before the long render. The bundled script handles still slides and room footage. For an independently recorded screen track, align its audio or visual sync cue and use FFmpeg to composite the screen track over the corresponding source time range.
+6. Render the master, inspect the opening and closing, and verify the handoff, slide readability, chapter timing, and A/V sync at more than one point. Prepare the YouTube title, description, and timestamps from the verified event and final edit. Generate a thumbnail if requested or useful. If captions are requested, use available local transcription, review names and technical terms, and align the SRT to the final cut. Report when captions are unavailable. Publish only with explicit authorization.
+
+Keep the timeline and useful working assets for revisions. When a deck arrives late, replace its slides on the existing timeline and preserve the verified cuts, chapter timing, and soundtrack wherever possible.
